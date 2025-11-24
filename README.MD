@@ -4,22 +4,19 @@ This application allows users to create, assign, update, filter, and track tasks
 
 ## Core Functionalities
  Create new tasks with:
-    - Title  
-    - Description  
-    - Assigned user  
-    - Due date  
-    - Update task status (Pending → Completed)
-    - Filter tasks:
-    - All tasks  
-    - Assigned to me  
-    - Completed tasks  
-- Relationship demonstration:
-  - User <--> Task linking  
-- Derived state example:
-  - “Tasks assigned to X user” selector  
-- MongoDB Atlas integration for persistent storage  
+     Title  
+     Description  
+     Assigned user  
+     Due date  
+     Update task status (Pending → Completed)
+     Filter tasks:
+     All tasks  
+     Assigned to me  
+     Completed tasks  
+ Derived state example:
+   “Tasks assigned to X user” selector  
+ MongoDB Atlas integration for persistent storage  
 
----
 #### Installation & Setup
 1. Clone the repo
  git clone https://github.com/eppranavaudupa/task_Tracker
@@ -36,7 +33,7 @@ This application allows users to create, assign, update, filter, and track tasks
 
 4. Start Backend Server
     npm run dev
-    or
+    (or)
     node server.js
 
 5. Run Frontend

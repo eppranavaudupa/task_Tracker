@@ -14,7 +14,7 @@ app.use(express.json())
 app.use('/api/users', usersRouter)
 app.use('/api/tasks', tasksRouter)
 
-const clientPath = path.join(__dirname, '..', 'client') // adjust if your client folder is elsewhere
+const clientPath = path.join(__dirname, '..', 'client') 
 app.use(express.static(clientPath))
 
 app.get('*', (req, res) => {

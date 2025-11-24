@@ -4,14 +4,11 @@ const Task = require('../models/Task')
 const User = require('../models/User')
 const mongoose = require('mongoose')
 
-// GET /api/tasks
 router.get('/', async (req,res) => {
   try {
-    // optionally support ?status=done etc
     const filter = {}
     if (req.query.status) filter.status = req.query.status
     const tasks = await Task.find(filter).populate('assigneeId', 'name email').lean()
-    // normalize returned fields to include assignee and assigneeId
     const out = tasks.map(t => ({
       ...t,
       _id: t._id.toString(),
@@ -25,7 +22,6 @@ router.get('/', async (req,res) => {
   }
 })
 
-// POST /api/tasks
 router.post('/', async (req,res) => {
   try {
     const { title, description, assigneeId, status, dueDate } = req.body
@@ -49,7 +45,6 @@ router.post('/', async (req,res) => {
   }
 })
 
-// GET /api/tasks/:id
 router.get('/:id', async (req,res) => {
   try {
     const id = req.params.id
@@ -68,7 +63,6 @@ router.get('/:id', async (req,res) => {
   }
 })
 
-// PATCH /api/tasks/:id
 router.patch('/:id', async (req,res) => {
   try {
     const id = req.params.id
@@ -91,7 +85,6 @@ router.patch('/:id', async (req,res) => {
   }
 })
 
-// DELETE /api/tasks/:id
 router.delete('/:id', async (req,res) => {
   try {
     const id = req.params.id
