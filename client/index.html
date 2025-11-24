@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Task Tracker - Plain JS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Task Tracker</h1>
+      <p class="muted">Create, assign, update, and track tasks</p>
+    </header>
+
+    <main>
+      <section class="card" id="create-section">
+        <h2>Create Task</h2>
+        <form id="create-form">
+          <label>Title
+            <input id="title" name="title" required />
+          </label>
+
+          <label>Description
+            <textarea id="description" name="description"></textarea>
+          </label>
+
+          <label>Assignee
+            <select id="assignee-select"></select>
+          </label>
+
+          <label>Due date
+            <input id="dueDate" type="date" />
+          </label>
+
+          <div class="row">
+            <button type="submit" class="btn primary">Create Task</button>
+            <select id="me-select" title="Select user to act as (Assigned to me filter)">
+              <option value="">Act as (no user)</option>
+            </select>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" id="filters-section">
+        <h2>Filters</h2>
+        <div class="row">
+          <button class="btn filter active" data-filter="all">All</button>
+          <button class="btn filter" data-filter="assignedToMe">Assigned to me</button>
+          <button class="btn filter" data-filter="completed">Completed</button>
+        </div>
+      </section>
+
+      <section class="card" id="tasks-section">
+        <h2>Tasks</h2>
+        <div id="tasks-container">Loading tasks...</div>
+      </section>
+
+      <section class="card" id="detail-section" style="display:none;">
+        <h2>Task Detail</h2>
+        <div id="task-detail"></div>
+      </section>
+    </main>
+
+    <footer class="muted">
+      <small>Frontend:  HTML, CSS, JS · Backend: Node.js + Express + MongoDB</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

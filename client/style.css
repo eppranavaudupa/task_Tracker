@@ -1,0 +1,88 @@
+:root{
+    --bg: #f7fafc;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --primary: #2563eb;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --border: #e5e7eb;
+  }
+  
+  * { box-sizing: border-box; }
+  body {
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    background: var(--bg);
+    margin: 0;
+    padding: 24px;
+    color: #111827;
+  }
+  
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  
+  header h1 { margin: 0; font-size: 28px; }
+  header .muted { color: var(--muted) }
+  
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  
+  label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  input, textarea, select {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  textarea { min-height: 70px; resize: vertical; }
+  
+  .row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 10px;
+  }
+  
+  .btn {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    background: #f3f4f6;
+    cursor: pointer;
+  }
+  .btn.primary { background: var(--primary); color: white; }
+  .btn.danger { background: var(--danger); color: white; }
+  .btn.small { padding: 6px 8px; font-size: 13px; }
+  
+  .filter.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  
+  .task {
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .task .main { max-width: 72%; }
+  .badge { font-size: 12px; padding: 4px 8px; border-radius: 999px; display:inline-block; }
+  .badge.todo { background: #f3f4f6; color: #111827; }
+  .badge.inprogress { background: #fde68a; color: #92400e; }
+  .badge.done { background: var(--success); color: white; }
+  .muted { color: var(--muted); }
+  
+  #task-detail p { margin: 6px 0; }
+  .footer { margin-top: 40px; text-align: center; color: var(--muted); }
+  
